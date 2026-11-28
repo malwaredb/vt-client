@@ -62,6 +62,10 @@ pub enum VirusTotalError {
     #[serde(alias = "alreadyexistserror")]
     AlreadyExistsError,
 
+    /// The sample or resources has already been submitted for scanning
+    #[serde(alias = "alreadysubmittederror")]
+    AlreadySubmittedError,
+
     /// The request depended on another request, and that request failed.
     #[serde(alias = "faileddependencyerror")]
     FailedDependencyError,
@@ -158,6 +162,9 @@ impl VirusTotalError {
             }
             VirusTotalError::NotFoundError => "The requested resource was not found.",
             VirusTotalError::AlreadyExistsError => "The resource already exists.",
+            VirusTotalError::AlreadySubmittedError => {
+                "The file has already been submitted for scanning."
+            }
             VirusTotalError::FailedDependencyError => {
                 "The request depended on another request and that request failed."
             }

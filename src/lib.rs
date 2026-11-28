@@ -680,14 +680,11 @@ impl FromStr for VirusTotalClient {
 impl From<String> for VirusTotalClient {
     #[inline]
     fn from(value: String) -> Self {
-        match VirusTotalClient::new(value) {
-            Ok(client) => client,
-            Err(e) => {
-                #[cfg(feature = "tracing")]
-                tracing::error!("Error creating client: {e}");
-                panic!("VT client error: {e}")
-            }
-        }
+        VirusTotalClient::new(value).unwrap_or_else(|e| {
+            #[cfg(feature = "tracing")]
+            tracing::error!("Error creating client: {e}");
+            panic!("VT client error: {e}")
+        })
     }
 }
 
